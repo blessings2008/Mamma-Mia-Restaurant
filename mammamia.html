@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mamma Mia — Authentic Italian Restaurant · Lilongwe, Malawi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C0392B;
+      --red-dark: #922B21;
+      --cream: #FDF8F0;
+      --warm: #F5EDD9;
+      --charcoal: #1A1A18;
+      --mid: #6B6660;
+      --green: #2E7D32;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 56px;
+      height: 68px;
+      background: rgba(26,26,24,0.97);
+      border-bottom: 2px solid var(--red);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-logo {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--white);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-tagline {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-reserve {
+      border: 1px solid var(--red);
+      color: var(--red) !important;
+      padding: 9px 22px;
+    }
+
+    .nav-reserve:hover {
+      background: var(--red) !important;
+      color: var(--white) !important;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26,26,24,0.88) 0%,
+        rgba(26,26,24,0.5) 50%,
+        rgba(26,26,24,0.15) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 80px;
+      max-width: 700px;
+    }
+
+    .hero-flag {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .flag-stripe {
+      width: 32px;
+      height: 4px;
+      border-radius: 1px;
+    }
+
+    .flag-green { background: #009246; }
+    .flag-white { background: #FFFFFF; }
+    .flag-red-it { background: #CE2B37; }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span { color: var(--red); }
+
+    .hero-subtitle {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      width: fit-content;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      padding: 13px 32px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-outline-white {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 13px 32px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline-white:hover { border-color: var(--white); }
+
+    /* TRUST STRIP */
+    .trust {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 3px solid var(--red);
+    }
+
+    .trust-item {
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .trust-item:last-child { border-right: none; }
+
+    .trust-num {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.2rem;
+      font-style: italic;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .trust-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+
+    .about-img { overflow: hidden; }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content {
+      background: var(--warm);
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--charcoal);
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .about-quote {
+      border-left: 3px solid var(--red);
+      padding-left: 20px;
+      margin: 24px 0;
+    }
+
+    .about-quote-text {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .about-quote-attr {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* MENU */
+    .menu {
+      padding: 96px 80px;
+      background: var(--cream);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .menu-header .section-title { margin-bottom: 12px; }
+
+    .menu-header .section-body {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: 48px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .menu-card-img {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover .menu-card-img img { transform: scale(1.06); }
+
+    .menu-card-body { padding: 24px; }
+
+    .menu-card-cat {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .menu-card-name {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .menu-card-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    .menu-footer {
+      text-align: center;
+      padding: 40px;
+      background: var(--warm);
+      border: 2px dashed rgba(192,57,43,0.2);
+    }
+
+    .menu-footer-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .menu-footer-items {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      background: var(--charcoal);
+      padding: 96px 80px;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .reviews-header .eyebrow { justify-content: center; }
+    .reviews-header .eyebrow::before { display: none; }
+    .reviews-header .section-title { color: var(--white); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.04);
+      padding: 32px;
+      border-top: 2px solid var(--red);
+    }
+
+    .review-stars {
+      font-size: 0.9rem;
+      color: var(--red);
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .review-author {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 3px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,24,0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(192,57,43,0.2);
+    }
+
+    /* VISIT */
+    .visit {
+      padding: 96px 80px;
+      background: var(--warm);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .visit-details {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin: 32px 0 36px;
+    }
+
+    .visit-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .visit-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+
+    .visit-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .visit-value {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      padding: 13px 28px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .wa-btn:hover { background: #1dad54; }
+
+    .visit-img {
+      height: 480px;
+      overflow: hidden;
+    }
+
+    .visit-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      border-top: 3px solid var(--red);
+      padding: 40px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 24px; }
+      .trust { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .about-img { height: 300px; }
+      .about-content { padding: 48px 24px; }
+      .menu { padding: 64px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .reviews { padding: 64px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item.tall { grid-row: span 1; height: 200px; }
+      .gallery-item { height: 200px; }
+      .visit { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px; }
+      .visit-img { height: 280px; }
+      footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <a href="#" class="nav-logo">Mamma <span>Mia</span></a>
+    <span class="nav-tagline">Authentic Italian · Lilongwe</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit" class="nav-reserve">Reserve a Table</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/4c/16/d3/mamma-mia.jpg?w=1400&h=800&s=1" alt="Mamma Mia Restaurant outdoor dining"/>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-flag">
+      <div class="flag-stripe flag-green"></div>
+      <div class="flag-stripe flag-white"></div>
+      <div class="flag-stripe flag-red-it"></div>
+    </div>
+    <div class="hero-eyebrow">Old Town Mall · Lilongwe, Malawi</div>
+    <h1 class="hero-title">Mamma <span>Mia</span></h1>
+    <p class="hero-subtitle">Authentic Italian. Since 2000.</p>
+    <div class="hero-badge">⭐ #1 Restaurant in Lilongwe — TripAdvisor</div>
+    <div class="hero-actions">
+      <a href="#visit" class="btn-red">Reserve a Table</a>
+      <a href="#menu" class="btn-outline-white">View Our Menu</a>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-item">
+    <div class="trust-num">#1</div>
+    <div class="trust-label">In Lilongwe · TripAdvisor</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">332</div>
+    <div class="trust-label">Guest Reviews</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">24+</div>
+    <div class="trust-label">Years of Excellence</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-num">4.1★</div>
+    <div class="trust-label">Average Rating</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/be/af/2b/mamma-mia-italian-restaurant.jpg?w=900&h=900&s=1" alt="Mamma Mia pizza"/>
+  </div>
+  <div class="about-content">
+    <div class="eyebrow">Our Philosophy</div>
+    <h2 class="section-title">No compromise on food. No compromise on service.</h2>
+    <p class="section-body">For over 24 years, Mamma Mia has been Lilongwe's home of authentic Italian cuisine. We believe great food is non-negotiable — from our handmade pastas and wood-fired pizzas to our fresh seafood and signature desserts.</p>
+    <div class="about-quote">
+      <p class="about-quote-text">"This was truly an experience for the books. The pizzas were amazing — and the manager personally greeted us. A solid 10 out of 10."</p>
+      <p class="about-quote-attr">— Wambui Y · TripAdvisor, January 2026</p>
+    </div>
+    <p class="section-body">Favoured by Lilongwe's expat community, business travelers, and discerning locals — we look forward to serving you. A presto!</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div class="eyebrow" style="justify-content:center;">What We Serve</div>
+    <h2 class="section-title">The taste of Italy. Right here in Lilongwe.</h2>
+    <p class="section-body">Our menu is a love letter to Italian cuisine — crafted with the freshest ingredients and decades of passion.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/be/af/2b/mamma-mia-italian-restaurant.jpg?w=600&h=400&s=1" alt="Pizza"/>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">From the Oven</div>
+        <div class="menu-card-name">Wood-Fired Pizza</div>
+        <div class="menu-card-desc">Thin crust, generous toppings. From the classic Margherita to the Full House and the Fantasia — something for every craving.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1e/e0/43/2c/caption.jpg?w=600&h=400&s=1" alt="Pasta"/>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Pasta</div>
+        <div class="menu-card-name">Handmade Pasta</div>
+        <div class="menu-card-desc">Tagliatelle, Gamberoni alla Mamma Mia, and much more — made fresh daily with authentic Italian technique.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/c4/6c/84/caption.jpg?w=600&h=400&s=1" alt="Seafood"/>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">From the Sea</div>
+        <div class="menu-card-name">Fresh Seafood</div>
+        <div class="menu-card-desc">Grilled prawns, fried prawns, and our signature Gamberoni — each dish celebrating the finest flavours of the ocean.</div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-footer">
+    <div class="menu-footer-title">Also on the menu</div>
+    <div class="menu-footer-items">
+      Salads · Starters · Sizzling Steaks · Grilled Chicken · Pork Spare Ribs · Vegetarian Options · Vegan Options · Gluten Free Options<br/>
+      Full Bar · Red & White Wines · Beers · Milkshakes · Soft Drinks
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div class="eyebrow">What Our Guests Say</div>
+    <h2 class="section-title">332 reasons to visit.</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I have been here for the last three visits in Malawi and a total of 5 meals here. They are outstanding! Excellent service. And the food is just superb!"</p>
+      <div class="review-author">StaciaNordin · Lilongwe, Malawi</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Probably the best espresso between Nairobi and Johannesburg. Very good food. Well trained staff. Friendly manager. We decided to come back the next day."</p>
+      <div class="review-author">TripAdvisor Verified Guest</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Simply the best Italian restaurant in Lilongwe. I have been coming here for over 10 years. Great options on the menu, great location, great atmosphere."</p>
+      <div class="review-author">Wathando M · Lilongwe, Malawi</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+  <div class="gallery-item tall">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/4c/16/d3/mamma-mia.jpg?w=800&h=1200&s=1" alt="Outdoor dining terrace"/>
+    <div class="gallery-overlay"></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/51/12/d1/caption.jpg?w=600&h=600&s=1" alt="Food"/>
+    <div class="gallery-overlay"></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/51/12/d0/caption.jpg?w=600&h=600&s=1" alt="Dining experience"/>
+    <div class="gallery-overlay"></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/47/f0/4e/caption.jpg?w=600&h=600&s=1" alt="Wine and dining"/>
+    <div class="gallery-overlay"></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/cc/e3/1c/mamma-mia-italian-restaurant.jpg?w=600&h=600&s=1" alt="Restaurant atmosphere"/>
+    <div class="gallery-overlay"></div>
+  </div>
+</div>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div>
+    <div class="eyebrow">Find Us</div>
+    <h2 class="section-title">Come hungry. Leave happy.</h2>
+    <p class="section-body">We're tucked inside Old Town Mall — easy to find, worth every step. Reservations are strongly advised on weekends.</p>
+    <div class="visit-details">
+      <div class="visit-item">
+        <div class="visit-icon">📍</div>
+        <div>
+          <div class="visit-label">Location</div>
+          <div class="visit-value">Old Town Mall, Off Paul Kagame Road<br/>Area 4, Lilongwe, Malawi</div>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">🕐</div>
+        <div>
+          <div class="visit-label">Opening Hours</div>
+          <div class="visit-value">Tue–Sat & Sun: 11:00 AM – 9:30 PM<br/>Monday: Closed</div>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">📞</div>
+        <div>
+          <div class="visit-label">Phone & Email</div>
+          <div class="visit-value">+265 990 18 07 61<br/>mammamia2011@rocketmail.com</div>
+        </div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-icon">🚗</div>
+        <div>
+          <div class="visit-label">Parking</div>
+          <div class="visit-value">Free off-street parking available<br/>Security guard on duty</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/265990180761" class="wa-btn">💬 Reserve on WhatsApp</a>
+  </div>
+  <div class="visit-img">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/cc/e3/17/mamma-mia-italian-restaurant.jpg?w=800&h=1000&s=1" alt="Mamma Mia interior"/>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mamma <span>Mia</span></div>
+  <div class="footer-copy">© 2026 Mamma Mia Italian Restaurant · Old Town Mall, Lilongwe, Malawi</div>
+  <a href="https://wa.me/265990180761" class="wa-btn" style="padding:10px 20px;font-size:0.8rem;">💬 Book Now</a>
+</footer>
+
+</body>
+</html>
